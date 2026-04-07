@@ -6,10 +6,7 @@ import { useFriendStore } from "./useFriendStore";
 
 
 
-const BASE_URL =
-    import.meta.env.MODE === "development"
-        ? "http://localhost:3000"
-        : undefined;
+const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || (import.meta.env.DEV ? "http://localhost:3000" : undefined);
 
 export const useAuthStore = create((set,get) =>({
     authUser:null,
@@ -108,7 +105,7 @@ export const useAuthStore = create((set,get) =>({
             return ;
         }
 
-        const socket = io(BASE_URL, {
+        const socket = io(SOCKET_URL, {
             withCredentials : true, //this ensures that cookies are sent with the socket connection
         }); 
 
